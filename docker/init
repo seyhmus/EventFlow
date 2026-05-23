@@ -1,0 +1,48 @@
+#!/bin/bash
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# --- KAFKA ---
+echo -e "${BLUE}[*] Initializing Kafka Topics...${NC}"
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
+    --create --if-not-exists --topic dsm.settings.flows --partitions 1 \
+    --config cleanup.policy=compact --config segment.ms=1000
+
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
+    --create --if-not-exists --topic dsm.data.raw --partitions 3
+
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
+    --create --if-not-exists --topic eventflow.ingress --partitions 3
+
+
+
+# --- SCYLLA ---
+echo -e "${BLUE}[*] Initializing ScyllaDB Keyspace & Tables...${NC}"
+docker exec scylla cqlsh 127.0.0.1 9042 -e "
+    CREATE KEYSPACE IF NOT EXISTS dsm WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+    CREATE TABLE IF NOT EXISTS dsm.data_records (
+        flow_id TEXT, time_bucket TEXT, 
+        created_at BIGINT, created_by TEXT,
+        id TEXT, source TEXT, model_name TEXT, author TEXT,
+        language TEXT, target TEXT, tags SET<TEXT>, actions SET<TEXT>,
+        PRIMARY KEY ((flow_id, time_bucket), created_at, id)
+    ) WITH CLUSTERING ORDER BY (created_at DESC);
+    CREATE TABLE IF NOT EXISTS dsm.data_records_by_time (
+        time_bucket TEXT, 
+        created_at  BIGINT, created_by TEXT,
+        id TEXT, flow_id TEXT,
+        source TEXT, model_name TEXT, author TEXT, language TEXT,
+        target TEXT, tags SET<TEXT>, actions SET<TEXT>,
+        PRIMARY KEY (time_bucket, created_at, id)
+    ) WITH CLUSTERING ORDER BY (created_at DESC);"
+
+# --- MINIO ---
+echo -e "${BLUE}[*] Initializing Minio Buckets...${NC}"
+# We alias the local minio (using port 9000 internally or 9100 via host)
+docker exec minio mc alias set local http://localhost:9200 minioadmin minioadmin
+docker exec minio mc mb local/dsm.models --ignore-existing
+# Turn on anonymous public downloading specifically for the dsm.models bucket
+docker exec minio mc anonymous set download local/dsm.models
+
+echo -e "${GREEN}[✓] Schema initialization complete.${NC}"

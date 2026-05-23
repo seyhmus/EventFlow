@@ -1,0 +1,86 @@
+#!/bin/bash
+
+# Exit immediately if a command exits with a non-zero status
+set -e
+
+# --- Configuration ---
+MAIN_CLASS="inci.DataStreamJob"
+JAR_NAME="flink-1.0-SNAPSHOT.jar"
+LOCAL_JAR_PATH="/home/seyhmusinci/Github/dsm/flink/target/$JAR_NAME"
+CONTAINER_JAR_PATH="/tmp/$JAR_NAME"
+JOBMANAGER_CONTAINER="jobmanager"
+
+# --- Dynamic Parallelism Parameter ---
+SCALE_COUNT="${1:-1}"
+
+echo ""
+echo "=========================================="
+echo "1. Verifying Cluster Topology..."
+echo "=========================================="
+echo "Targeting active Flink Cluster infrastructure..."
+
+echo ""
+echo "=========================================="
+echo "2. Checking and stopping existing jobs..."
+echo "=========================================="
+
+# Fetch the raw status output
+RAW_LIST=$(docker exec -i "$JOBMANAGER_CONTAINER" flink list 2>/dev/null || true)
+
+# Target lines containing "(RUNNING)" and pull the 32-character hex Job ID
+EXISTING_JOB_ID=$(echo "$RAW_LIST" | grep "(RUNNING)" | grep -oE '[a-f0-9]{32}' | head -n 1 || true)
+
+if [ -n "$EXISTING_JOB_ID" ]; then
+    echo "Found active running job with ID: $EXISTING_JOB_ID. Cancelling it..."
+    docker exec -i "$JOBMANAGER_CONTAINER" flink cancel "$EXISTING_JOB_ID"
+    echo "Cancel signal sent successfully."
+    
+    # --- COOL-DOWN LOOP ---
+    echo "Waiting for TaskManager resources to free up..."
+    while true; do
+        # Check if the specific job ID is still present in the list
+        STILL_RUNNING=$(docker exec -i "$JOBMANAGER_CONTAINER" flink list 2>/dev/null | grep "$EXISTING_JOB_ID" || true)
+        if [[ -z "$STILL_RUNNING" ]]; then
+            echo "Resources successfully freed."
+            break
+        fi
+        echo "Job is still tearing down... waiting 2 seconds..."
+        sleep 2
+    done
+else
+    echo "No active running jobs detected. Proceeding straight to submission..."
+fi
+
+echo ""
+echo "=========================================="
+echo "3. Copying JAR and Submitting to Flink..."
+echo "=========================================="
+
+echo "Copying $LOCAL_JAR_PATH to $JOBMANAGER_CONTAINER:$CONTAINER_JAR_PATH..."
+docker cp "$LOCAL_JAR_PATH" "$JOBMANAGER_CONTAINER":"$CONTAINER_JAR_PATH"
+
+echo "Submitting job with parallelism level: $SCALE_COUNT..."
+SUBMIT_OUTPUT=$(docker exec -i "$JOBMANAGER_CONTAINER" flink run -d -p "$SCALE_COUNT" -c "$MAIN_CLASS" "$CONTAINER_JAR_PATH" 2>&1)
+echo "$SUBMIT_OUTPUT"
+
+# Extract Job ID from Flink output
+JOB_ID=$(echo "$SUBMIT_OUTPUT" | grep -oE "Job has been submitted with JobID [a-f0-9]+" | awk '{print $NF}')
+
+if [ -z "$JOB_ID" ]; then
+    JOB_ID=$(echo "$SUBMIT_OUTPUT" | grep -oE '[a-f0-9]{32}' | head -n 1)
+fi
+
+if [ -z "$JOB_ID" ]; then
+    echo "Error: Could not retrieve Job ID. Check Flink Web UI at http://localhost:8081"
+    exit 1
+fi
+
+echo ""
+echo "=========================================="
+echo "4. Streaming logs for Job ID: $JOB_ID"
+echo "=========================================="
+echo "Watching active TaskManager nodes..."
+echo "Press Ctrl+C to stop trailing logs (the job will keep running)."
+echo "------------------------------------------"
+
+docker ps --filter "name=taskmanager" --format "{{.Names}}" | xargs -I {} docker logs -f {}

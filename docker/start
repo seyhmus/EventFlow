@@ -1,0 +1,35 @@
+#!/bin/bash
+BLUE='\033[0;34m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+# 1. Bring up the stack
+echo -e "${BLUE}[*] Bringing up Docker containers...${NC}"
+docker compose up -d --remove-orphans
+
+# 2. Wait for ports (Self-healing wait logic)
+wait_for_port() {
+    local port=$1
+    echo -n -e "${BLUE}[*] Waiting for port $port...${NC} "
+    for i in {1..30}; do
+        if timeout 1s bash -c "true < /dev/tcp/127.0.0.1/$port" 2>/dev/null; then
+            echo "Ready!"
+            return 0
+        fi
+        echo -n "."
+        sleep 2
+    done
+    echo -e "${RED}Timed out!${NC}"
+    exit 1
+}
+
+wait_for_port 9092 # Kafka
+wait_for_port 9042 # Scylla
+wait_for_port 9200 # Minio API
+
+# 3. Call the init script
+if [ -f "./init" ]; then
+    bash ./init
+else
+    echo -e "${RED}[!] init not found!${NC}"
+fi

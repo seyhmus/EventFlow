@@ -1,0 +1,45 @@
+# ~/docker/config/homepage/services.yaml
+
+- Big Data Storage: # Section 2 Header
+    - MinIO Object Store:
+        icon: minio
+        href: http://localhost:9201 # Standard MinIO Console/UI port
+        description: High-performance S3 compatible cloud object storage
+        server: local
+        container: minio
+
+- Streaming & Ingestion Processing: # Section 3 Header
+    - Flink Web UI:
+        icon: flink
+        href: http://localhost:8081 # Standard Flink UI port
+        description: Real-time event application cluster
+        server: local
+        container: taskmanager
+
+    - Kafka UI:
+        icon: kafka
+        href: http://localhost:8085 # Your updated custom UI port
+        description: Event broker pipeline topics
+        server: local
+        container: kafka-ui
+
+    - Redis Insight UI:
+        icon: redis
+        href: http://localhost:5540 
+        description: Redis graphical user interface for data visualization and management
+        server: local
+        container: redisinsight
+
+    - ActiveMQ Artemis:
+        icon: activemq
+        href: http://localhost:8161 # Standard Artemis Management Console port
+        description: High-performance multi-protocol broker console
+        server: local
+        container: artemis
+
+    - RabbitMQ Console:
+        icon: rabbitmq
+        href: http://localhost:15672 # Standard RabbitMQ Management Plugin port
+        description: AMQP message exchange broker manager
+        server: local
+        container: rabbitmq

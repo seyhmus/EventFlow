@@ -1,0 +1,139 @@
+services:
+  jobmanager:
+    image: flink:latest
+    container_name: jobmanager # 9870 (Web UI), 6123 (RPC)
+    network_mode: host
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: localhost
+        rest.port: 8081
+        rest.bind-address: 0.0.0.0
+    volumes:
+      - ./data/flink/jobmanager/data:/opt/flink/data
+      - ./data/flink/jobmanager/logs:/opt/flink/log
+
+  taskmanager:
+    image: flink:latest
+    # container_name: taskmanager # 6121 (Data), 6122 (Rpc) ## remove container name to be able to scale
+    network_mode: host
+    depends_on:
+      - jobmanager
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: localhost
+        rest.bind-address: 0.0.0.0
+        taskmanager.memory.process.size: 3584m
+    volumes:
+      - ./data/flink/taskmanager/data:/opt/flink/data
+      - ./data/flink/taskmanager/logs:/opt/flink/log
+
+  scylla:
+    image: scylladb/scylla:latest
+    container_name: scylla # 9042 (CQL), 7000 (Inter-node)
+    network_mode: host
+    command: --smp 1 --memory 1G --overprovisioned 1 --developer-mode 1 --listen-address 127.0.0.1 --rpc-address 127.0.0.1
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio # 9000, 9001 (conflicts with Scylla supervisor)
+    network_mode: host
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - ./data/minio/data:/data
+    command: server /data --address ":9200" --console-address ":9201"
+
+  redis:
+    image: redis:latest
+    container_name: redis # 6379 (Default Redis port)
+    network_mode: host
+    restart: always
+    command: redis-server --appendonly yes # AOF kalıcılık modunu aktif eder
+    volumes:
+      - ./data/redis/data:/data
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight # 8001 (Web UI port)
+    network_mode: host
+    restart: always
+    user: "0:0"
+#    ports:
+#      - "8055:5540"
+    volumes:
+      - ./data/redisinsight:/data
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka # 9092 (Plaintext), 9093 (Controller), 9094 (External)
+    network_mode: host
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      # In host mode, we use localhost or the host IP
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@localhost:9093'
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_LISTENERS: 'PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://localhost:9092,EXTERNAL://localhost:9094'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      CLUSTER_ID: 'Mk3OEYBSD34fcwNTJENDM2Qk'
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui # 8080 (common ui port)
+    network_mode: host
+    environment:
+      # This changes the internal port from 8080 to 8085 to avoid the Quarkus conflict
+      SERVER_PORT: 8085
+      KAFKA_CLUSTERS_0_NAME: local
+      # Since Kafka is also on the host network, connect via localhost
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: localhost:9092
+
+  artemis:
+    image: apache/activemq-artemis:latest-alpine
+    container_name: artemis
+    network_mode: host # 61616, amqp:5672 ui:8161
+    volumes:
+      - ./data/artemis/data:/var/lib/artemis/data
+      - ./data/artemis/logs:/var/lib/artemis/logs
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    network_mode: host
+    # ports:
+      # AMQP protocol port
+      # - "25672:5672"
+      # Management UI port
+      # - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
+      - RABBITMQ_NODE_PORT=5673 # Moves AMQP away from 5672
+      # - RABBITMQ_MANAGEMENT_LISTENER_PORT=15673
+    volumes:
+      # Persist data even if container is removed
+      - ./data/rabbitmq/data:/var/lib/rabbitmq
+      # Persist logs
+      - ./data/rabbitmq/logs:/var/log/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    network_mode: host
+    user: "0:0"
+    volumes:
+      - ./homepage:/app/config   # Directory where we will save your configuration
+      - /var/run/docker.sock:/var/run/docker.sock:ro # Gives homepage power to read container health
+    restart: unless-stopped

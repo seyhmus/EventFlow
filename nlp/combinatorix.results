@@ -1,0 +1,427 @@
+
+Index:
+1. HTML Entities
+2. Emoticons
+3. NON ALPHA CHARACTERS
+4. Lemmatize
+
+
+===============================================
+Processing 0
+Jan 06, 2023 7:30:44 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+Jan 06, 2023 7:30:45 PM com.github.fommil.jni.JniLoader liberalLoad
+INFO: successfully loaded /var/folders/h5/ddbsqk1n2vxchsf29gl2v7g40000gr/T/jniloader3393779419572480799netlib-native_system-osx-x86_64.jnilib
+
+Correctly Classified Instances        2059               88.2177 %
+Incorrectly Classified Instances       275               11.7823 %
+Kappa statistic                          0.5712
+Mean absolute error                      0.1178
+Root mean squared error                  0.3433
+Relative absolute error                 38.422  %
+Root relative squared error             87.6843 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.553    0.041    0.758      0.553    0.640      0.581    0.756     0.502     Pozitif
+                 0.959    0.447    0.902      0.959    0.930      0.581    0.757     0.898     Negatif
+Weighted Avg.    0.882    0.370    0.875      0.882    0.875      0.581    0.756     0.824     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  244  197 |    a = Pozitif
+   78 1815 |    b = Negatif
+
+===============================================
+Processing 1
+Jan 06, 2023 7:31:03 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2059               88.2177 %
+Incorrectly Classified Instances       275               11.7823 %
+Kappa statistic                          0.5712
+Mean absolute error                      0.1178
+Root mean squared error                  0.3433
+Relative absolute error                 38.422  %
+Root relative squared error             87.6843 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.553    0.041    0.758      0.553    0.640      0.581    0.756     0.502     Pozitif
+                 0.959    0.447    0.902      0.959    0.930      0.581    0.757     0.898     Negatif
+Weighted Avg.    0.882    0.370    0.875      0.882    0.875      0.581    0.756     0.824     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  244  197 |    a = Pozitif
+   78 1815 |    b = Negatif
+
+===============================================
+Processing 01
+Jan 06, 2023 7:31:21 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18465               86.2286 %
+Incorrectly Classified Instances      2949               13.7714 %
+Kappa statistic                          0.4896
+Mean absolute error                      0.1377
+Root mean squared error                  0.3711
+Relative absolute error                 49.3304 %
+Root relative squared error             99.3318 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.547    0.074    0.598      0.547    0.571      0.490    0.736     0.402     Pozitif
+                 0.926    0.453    0.910      0.926    0.918      0.490    0.737     0.905     Negatif
+Weighted Avg.    0.862    0.389    0.858      0.862    0.860      0.490    0.737     0.820     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1966  1625 |     a = Pozitif
+  1324 16499 |     b = Negatif
+
+===============================================
+Processing 11
+Jan 06, 2023 7:32:43 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18465               86.2286 %
+Incorrectly Classified Instances      2949               13.7714 %
+Kappa statistic                          0.4896
+Mean absolute error                      0.1377
+Root mean squared error                  0.3711
+Relative absolute error                 49.3304 %
+Root relative squared error             99.3318 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.547    0.074    0.598      0.547    0.571      0.490    0.736     0.402     Pozitif
+                 0.926    0.453    0.910      0.926    0.918      0.490    0.737     0.905     Negatif
+Weighted Avg.    0.862    0.389    0.858      0.862    0.860      0.490    0.737     0.820     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1966  1625 |     a = Pozitif
+  1324 16499 |     b = Negatif
+
+===============================================
+Processing 001
+Jan 06, 2023 7:34:05 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2049               87.7892 %
+Incorrectly Classified Instances       285               12.2108 %
+Kappa statistic                          0.5521
+Mean absolute error                      0.1221
+Root mean squared error                  0.3494
+Relative absolute error                 39.8191 %
+Root relative squared error             89.2644 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.533    0.042    0.748      0.533    0.623      0.563    0.746     0.487     Pozitif
+                 0.958    0.467    0.898      0.958    0.927      0.563    0.745     0.894     Negatif
+Weighted Avg.    0.878    0.387    0.870      0.878    0.870      0.563    0.745     0.817     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  235  206 |    a = Pozitif
+   79 1814 |    b = Negatif
+
+===============================================
+Processing 101
+Jan 06, 2023 7:34:20 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2049               87.7892 %
+Incorrectly Classified Instances       285               12.2108 %
+Kappa statistic                          0.5521
+Mean absolute error                      0.1221
+Root mean squared error                  0.3494
+Relative absolute error                 39.8191 %
+Root relative squared error             89.2644 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.533    0.042    0.748      0.533    0.623      0.563    0.746     0.487     Pozitif
+                 0.958    0.467    0.898      0.958    0.927      0.563    0.745     0.894     Negatif
+Weighted Avg.    0.878    0.387    0.870      0.878    0.870      0.563    0.745     0.817     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  235  206 |    a = Pozitif
+   79 1814 |    b = Negatif
+
+===============================================
+Processing 011
+Jan 06, 2023 7:34:35 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18557               86.6583 %
+Incorrectly Classified Instances      2857               13.3417 %
+Kappa statistic                          0.4965
+Mean absolute error                      0.1334
+Root mean squared error                  0.3653
+Relative absolute error                 47.7914 %
+Root relative squared error             97.7701 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.539    0.067    0.617      0.539    0.575      0.498    0.735     0.409     Pozitif
+                 0.933    0.461    0.909      0.933    0.921      0.498    0.736     0.904     Negatif
+Weighted Avg.    0.867    0.395    0.860      0.867    0.863      0.498    0.736     0.821     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1934  1657 |     a = Pozitif
+  1200 16623 |     b = Negatif
+
+===============================================
+Processing 111
+Jan 06, 2023 7:35:50 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18557               86.6583 %
+Incorrectly Classified Instances      2857               13.3417 %
+Kappa statistic                          0.4965
+Mean absolute error                      0.1334
+Root mean squared error                  0.3653
+Relative absolute error                 47.7914 %
+Root relative squared error             97.7701 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.539    0.067    0.617      0.539    0.575      0.498    0.735     0.409     Pozitif
+                 0.933    0.461    0.909      0.933    0.921      0.498    0.736     0.904     Negatif
+Weighted Avg.    0.867    0.395    0.860      0.867    0.863      0.498    0.736     0.821     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1934  1657 |     a = Pozitif
+  1200 16623 |     b = Negatif
+
+===============================================
+Processing 0001
+Jan 06, 2023 7:37:06 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2065               88.4747 %
+Incorrectly Classified Instances       269               11.5253 %
+Kappa statistic                          0.5822
+Mean absolute error                      0.1153
+Root mean squared error                  0.3395
+Relative absolute error                 37.5837 %
+Root relative squared error             86.7225 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.565    0.041    0.764      0.565    0.649      0.592    0.762     0.512     Pozitif
+                 0.959    0.435    0.904      0.959    0.931      0.592    0.762     0.901     Negatif
+Weighted Avg.    0.885    0.361    0.878      0.885    0.878      0.592    0.762     0.827     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  249  192 |    a = Pozitif
+   77 1816 |    b = Negatif
+
+===============================================
+Processing 1001
+Jan 06, 2023 7:37:51 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2065               88.4747 %
+Incorrectly Classified Instances       269               11.5253 %
+Kappa statistic                          0.5822
+Mean absolute error                      0.1153
+Root mean squared error                  0.3395
+Relative absolute error                 37.5837 %
+Root relative squared error             86.7225 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.565    0.041    0.764      0.565    0.649      0.592    0.762     0.512     Pozitif
+                 0.959    0.435    0.904      0.959    0.931      0.592    0.762     0.901     Negatif
+Weighted Avg.    0.885    0.361    0.878      0.885    0.878      0.592    0.762     0.827     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  249  192 |    a = Pozitif
+   77 1816 |    b = Negatif
+
+===============================================
+Processing 0101
+Jan 06, 2023 7:38:34 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18532               86.5415 %
+Incorrectly Classified Instances      2882               13.4585 %
+Kappa statistic                          0.507 
+Mean absolute error                      0.1346
+Root mean squared error                  0.3669
+Relative absolute error                 48.2096 %
+Root relative squared error             98.1969 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.571    0.075    0.604      0.571    0.587      0.507    0.748     0.416     Pozitif
+                 0.925    0.429    0.915      0.925    0.920      0.507    0.749     0.908     Negatif
+Weighted Avg.    0.865    0.370    0.863      0.865    0.864      0.507    0.748     0.826     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  2051  1540 |     a = Pozitif
+  1342 16481 |     b = Negatif
+
+===============================================
+Processing 1101
+Jan 06, 2023 7:41:11 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18532               86.5415 %
+Incorrectly Classified Instances      2882               13.4585 %
+Kappa statistic                          0.507 
+Mean absolute error                      0.1346
+Root mean squared error                  0.3669
+Relative absolute error                 48.2096 %
+Root relative squared error             98.1969 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.571    0.075    0.604      0.571    0.587      0.507    0.748     0.416     Pozitif
+                 0.925    0.429    0.915      0.925    0.920      0.507    0.749     0.908     Negatif
+Weighted Avg.    0.865    0.370    0.863      0.865    0.864      0.507    0.748     0.826     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  2051  1540 |     a = Pozitif
+  1342 16481 |     b = Negatif
+
+===============================================
+Processing 0011
+Jan 06, 2023 7:43:43 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2061               88.3033 %
+Incorrectly Classified Instances       273               11.6967 %
+Kappa statistic                          0.5701
+Mean absolute error                      0.117 
+Root mean squared error                  0.342 
+Relative absolute error                 38.1425 %
+Root relative squared error             87.3649 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.544    0.038    0.769      0.544    0.637      0.582    0.753     0.505     Pozitif
+                 0.962    0.456    0.901      0.962    0.930      0.582    0.752     0.897     Negatif
+Weighted Avg.    0.883    0.377    0.876      0.883    0.875      0.582    0.753     0.823     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  240  201 |    a = Pozitif
+   72 1821 |    b = Negatif
+
+===============================================
+Processing 1011
+Jan 06, 2023 7:44:28 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances        2061               88.3033 %
+Incorrectly Classified Instances       273               11.6967 %
+Kappa statistic                          0.5701
+Mean absolute error                      0.117 
+Root mean squared error                  0.342 
+Relative absolute error                 38.1425 %
+Root relative squared error             87.3649 %
+Total Number of Instances             2334     
+Ignored Class Unknown Instances                  1     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.544    0.038    0.769      0.544    0.637      0.582    0.753     0.505     Pozitif
+                 0.962    0.456    0.901      0.962    0.930      0.582    0.752     0.897     Negatif
+Weighted Avg.    0.883    0.377    0.876      0.883    0.875      0.582    0.753     0.823     
+=== Confusion Matrix ===
+
+    a    b   <-- classified as
+  240  201 |    a = Pozitif
+   72 1821 |    b = Negatif
+
+===============================================
+Processing 0111
+Jan 06, 2023 7:45:14 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+
+Correctly Classified Instances       18554               86.6443 %
+Incorrectly Classified Instances      2860               13.3557 %
+Kappa statistic                          0.5006
+Mean absolute error                      0.1336
+Root mean squared error                  0.3655
+Relative absolute error                 47.8416 %
+Root relative squared error             97.8214 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.549    0.070    0.614      0.549    0.580      0.502    0.739     0.412     Pozitif
+                 0.930    0.451    0.911      0.930    0.921      0.502    0.740     0.906     Negatif
+Weighted Avg.    0.866    0.387    0.861      0.866    0.863      0.502    0.740     0.823     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1972  1619 |     a = Pozitif
+  1241 16582 |     b = Negatif
+
+===============================================
+Processing 1111
+Jan 06, 2023 8:01:25 PM classifier.Normalization preProcess
+WARNING: preprocesses mutates the passed instances
+Jan 06, 2023 8:01:49 PM com.github.fommil.jni.JniLoader liberalLoad
+INFO: successfully loaded /var/folders/h5/ddbsqk1n2vxchsf29gl2v7g40000gr/T/jniloader6432612068302712300netlib-native_system-osx-x86_64.jnilib
+
+Correctly Classified Instances       18554               86.6443 %
+Incorrectly Classified Instances      2860               13.3557 %
+Kappa statistic                          0.5006
+Mean absolute error                      0.1336
+Root mean squared error                  0.3655
+Relative absolute error                 47.8416 %
+Root relative squared error             97.8214 %
+Total Number of Instances            21414     
+Ignored Class Unknown Instances                 10     
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.549    0.070    0.614      0.549    0.580      0.502    0.739     0.412     Pozitif
+                 0.930    0.451    0.911      0.930    0.921      0.502    0.740     0.906     Negatif
+Weighted Avg.    0.866    0.387    0.861      0.866    0.863      0.502    0.740     0.823     
+=== Confusion Matrix ===
+
+     a     b   <-- classified as
+  1972  1619 |     a = Pozitif
+  1241 16582 |     b = Negatif

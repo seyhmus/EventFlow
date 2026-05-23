@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -e
+
+echo "[+] Compiling and launching EventFlow Ollama Simulator Module..."
+# Build the simulator module and its upstream core dependency, then execute the application runtime
+mvn compile exec:java -pl simulator -Dexec.mainClass="SimulatorApp"
