@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.util.*;
 
 @ApplicationScoped
@@ -17,6 +18,7 @@ public class ModelStore {
     MinioClient minioClient;
 
     private static final String BUCKET = "dsm.models";
+    private static final String TMP_BUCKET = "dsm.tmp";
 
     public List<Map<String, String>> listModelsWithMetadata() throws Exception {
         Iterable<Result<Item>> results = minioClient.listObjects(
@@ -40,6 +42,32 @@ public class ModelStore {
             modelInfos.add(info);
         }
         return modelInfos;
+    }
+
+    /**
+     * Routes a live incoming input stream directly to the scratchpad bucket.
+     */
+    public void putTemporaryTrainingArtifact(String objectKey, InputStream inputStream) throws Exception {
+        minioClient.putObject(
+                PutObjectArgs.builder()
+                        .bucket(TMP_BUCKET)
+                        .object(objectKey)
+                        // -1 indicates unknown length; 10485760 (10MB) is the chunk size for multipart
+                        // streaming
+                        .stream(inputStream, -1, 10485760)
+                        .contentType("text/plain")
+                        .build());
+    }
+
+    public byte[] getTemporaryTrainingArtifact(String objectKey) throws Exception {
+        try (GetObjectResponse response = minioClient.getObject(
+                GetObjectArgs.builder()
+                        .bucket(TMP_BUCKET)
+                        .object(objectKey)
+                        .build())) {
+
+            return response.readAllBytes();
+        }
     }
 
     public void putModelArtifact(String name, byte[] modelBytes, ModelManifest manifest) throws Exception {
@@ -122,7 +150,8 @@ public class ModelStore {
 
     public Map<String, String> saveTrainedArtifactZip(String modelName, byte[] zipBytes,
             Map<String, String> trainingMetrics) throws Exception {
-        // When training is done, it creates a temporary manifest DTO (default tr and WEKA for now)
+        // When training is done, it creates a temporary manifest DTO (default tr and
+        // WEKA for now)
         ModelManifest manifest = new ModelManifest(
                 ModelType.WEKA,
                 "1.0.0",
