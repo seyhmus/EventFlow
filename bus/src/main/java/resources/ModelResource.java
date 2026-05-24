@@ -7,13 +7,9 @@ import java.util.Map;
 
 import org.jboss.resteasy.reactive.RestForm;
 import org.jboss.resteasy.reactive.multipart.FileUpload;
-import org.eclipse.microprofile.reactive.messaging.Channel;
-import org.eclipse.microprofile.reactive.messaging.Emitter;
 
 import entities.JobStatus;
 import entities.TrainingJob;
-
-import events.TrainingRequestEvent;
 
 import cache.ModelStore;
 import cache.RedisStateRepository;
@@ -50,10 +46,6 @@ public class ModelResource {
 
     @Inject
     RedisStateRepository stateRepository;
-
-    @Inject
-    @Channel("model-training-requests")
-    Emitter<TrainingRequestEvent> trainingRequestEmitter;
 
     @Inject
     ZipParser zipParser;
@@ -148,7 +140,7 @@ public class ModelResource {
 
             stateRepository.save(job);
 
-            trainingRequestEmitter.send(new TrainingRequestEvent(job.id, name));
+            stateRepository.enqueueTrainingJob(job.id, name);
 
             // 202 Accepted and hob id
             return Response.accepted(Map.of("jobId", job.id, "status", JobStatus.PENDING)).build();
