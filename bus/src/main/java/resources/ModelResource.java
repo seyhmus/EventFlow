@@ -1,18 +1,15 @@
 package resources;
 
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 
 import org.jboss.resteasy.reactive.RestForm;
 import org.jboss.resteasy.reactive.multipart.FileUpload;
-import org.eclipse.microprofile.reactive.messaging.Channel;
-import org.eclipse.microprofile.reactive.messaging.Emitter;
 
 import entities.JobStatus;
 import entities.TrainingJob;
-
-import events.TrainingRequestEvent;
 
 import cache.ModelStore;
 import cache.RedisStateRepository;
@@ -49,10 +46,6 @@ public class ModelResource {
 
     @Inject
     RedisStateRepository stateRepository;
-
-    @Inject
-    @Channel("model-training-requests")
-    Emitter<TrainingRequestEvent> trainingRequestEmitter;
 
     @Inject
     ZipParser zipParser;
@@ -138,14 +131,16 @@ public class ModelResource {
     @POST
     @Path("/train")
     @Consumes(MediaType.MULTIPART_FORM_DATA)
-    public Response train(@RestForm("file") FileUpload file, @RestForm("modelName") String name) {
+    public Response train(@RestForm("file") InputStream fileStream, @RestForm("modelName") String name) {
         try {
-            byte[] fileBytes = Files.readAllBytes(file.filePath());
 
             TrainingJob job = new TrainingJob(name, JobStatus.PENDING);
+
+            modelStore.putTemporaryTrainingArtifact(job.id, fileStream);
+
             stateRepository.save(job);
 
-            trainingRequestEmitter.send(new TrainingRequestEvent(job.id, name, fileBytes));
+            stateRepository.enqueueTrainingJob(job.id, name);
 
             // 202 Accepted and hob id
             return Response.accepted(Map.of("jobId", job.id, "status", JobStatus.PENDING)).build();

@@ -2,6 +2,7 @@ package service;
 
 import io.quarkus.redis.datasource.RedisDataSource;
 import io.quarkus.redis.datasource.hash.HashCommands;
+import io.quarkus.redis.datasource.stream.StreamCommands;
 import io.quarkus.redis.datasource.value.ValueCommands;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -17,12 +18,14 @@ public class CacheService {
     private final ValueCommands<String, String> valueCommands;
     private final ValueCommands<String, String> entityCommands;
     private final HashCommands<String, String, String> hashCommands;
+    private final StreamCommands<String, String, String> streamCommands;
 
     @Inject
     public CacheService(RedisDataSource redisDataSource) {
         this.valueCommands = redisDataSource.value(String.class);
         this.entityCommands = redisDataSource.value(String.class);
         this.hashCommands = redisDataSource.hash(String.class);
+        this.streamCommands = redisDataSource.stream(String.class, String.class, String.class);
     }
 
     public void setString(String key, String value) {
@@ -69,5 +72,9 @@ public class CacheService {
         } catch (IOException e) {
             throw new RuntimeException("Failed to deserialize Redis value to entity " + clazz.getSimpleName(), e);
         }
+    }
+
+    public StreamCommands<String, String, String> stream() {
+        return this.streamCommands;
     }
 }

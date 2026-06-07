@@ -6,7 +6,7 @@ set -e
 # --- Configuration ---
 MAIN_CLASS="inci.DataStreamJob"
 JAR_NAME="flink-1.0-SNAPSHOT.jar"
-LOCAL_JAR_PATH="/home/seyhmusinci/Github/dsm/flink/target/$JAR_NAME"
+LOCAL_JAR_PATH="../flink/target/$JAR_NAME"
 CONTAINER_JAR_PATH="/tmp/$JAR_NAME"
 JOBMANAGER_CONTAINER="jobmanager"
 

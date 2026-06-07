@@ -15,8 +15,6 @@ docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:90
 docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
     --create --if-not-exists --topic eventflow.ingress --partitions 3
 
-
-
 # --- SCYLLA ---
 echo -e "${BLUE}[*] Initializing ScyllaDB Keyspace & Tables...${NC}"
 docker exec scylla cqlsh 127.0.0.1 9042 -e "
@@ -44,5 +42,15 @@ docker exec minio mc alias set local http://localhost:9200 minioadmin minioadmin
 docker exec minio mc mb local/dsm.models --ignore-existing
 # Turn on anonymous public downloading specifically for the dsm.models bucket
 docker exec minio mc anonymous set download local/dsm.models
+
+# Temporary scratchpad bucket for training payloads
+docker exec minio mc mb local/dsm.tmp --ignore-existing
+# Add Lifecycle Policy to auto-delete temporary artifacts after 1 day
+docker exec minio mc ilm add local/dsm.tmp --expiry-days 1
+
+# --- REDIS STREAMS ---
+echo -e "${BLUE}[*] Initializing Redis Stream Consumer Groups...${NC}"
+# Creates the stream and consumer group. MKSTREAM ensures the stream exists first.
+docker exec redis redis-cli XGROUP CREATE dsm.requests.stream training-workers $ MKSTREAM 2>/dev/null || true
 
 echo -e "${GREEN}[✓] Schema initialization complete.${NC}"
